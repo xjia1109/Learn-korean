@@ -1,0 +1,303 @@
+import React, { useEffect, useState } from 'react';
+import { CourseList } from './components/CourseList';
+import { FlashcardStudy } from './components/FlashcardStudy';
+import { HangulChart } from './components/HangulChart';
+import { LearningHome } from './components/LearningHome';
+import { LearningProgress } from './components/LearningProgress';
+import { ListeningQuiz } from './components/ListeningQuiz';
+import { NavigationShell } from './components/NavigationShell';
+import { QuizHub } from './components/QuizHub';
+import { QuizResult } from './components/QuizResult';
+import { UnitDetail } from './components/UnitDetail';
+import { VocabLibrary } from './components/VocabLibrary';
+import { VocabQuiz } from './components/VocabQuiz';
+import {
+  buildHangulQuizQuestions,
+  buildTravelQuizQuestions,
+  buildVocabToZhQuestions,
+  buildZhToVocabQuestions,
+  DEFAULT_LISTENING_QUESTIONS,
+  DEFAULT_VOCAB_QUIZ_ITEMS,
+} from './data/quizzes';
+import { useMalbitState } from './hooks/useMalbitState';
+import { MainTab, QuizRecord, SubView, UnitKey } from './types/malbit';
+
+export default function App() {
+  const [activeTab, setActiveTab] = useState<MainTab>('home');
+  const [subView, setSubView] = useState<SubView>({ type: 'tab' });
+
+  const {
+    learningStats,
+    lastQuizRecord,
+    masteredVocab,
+    bookmarkedCards,
+    derived,
+    markCardStudied,
+    recordQuizCompletion,
+    toggleVocabMastered,
+    toggleCardBookmark,
+  } = useMalbitState();
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  }, [activeTab, subView]);
+
+  const navigateToTab = (tab: MainTab) => {
+    setActiveTab(tab);
+    setSubView({ type: 'tab' });
+  };
+
+  const openHangulChart = (returnTab: MainTab) => {
+    setSubView({ type: 'hangul', returnTab });
+  };
+
+  const openUnitDetail = (unitKey: UnitKey, returnTab: MainTab) => {
+    setSubView({ type: 'unitDetail', unitKey, returnTab });
+  };
+
+  const openStudy = (unitKey: UnitKey, returnTab: MainTab) => {
+    setSubView({ type: 'study', unitKey, returnTab });
+  };
+
+  const openVocabLibrary = (returnTab: MainTab) => {
+    setSubView({ type: 'vocabLibrary', returnTab });
+  };
+
+  const startDailyListeningQuiz = (returnTab: MainTab) => {
+    setSubView({
+      type: 'listeningQuiz',
+      title: '3 分鐘聽力詞彙測驗',
+      questions: DEFAULT_LISTENING_QUESTIONS,
+      isCustom: false,
+      returnTab,
+    });
+  };
+
+  const startVocabMatchQuiz = (returnTab: MainTab) => {
+    setSubView({
+      type: 'vocabQuiz',
+      title: '單字詞彙配對測驗',
+      questions: DEFAULT_VOCAB_QUIZ_ITEMS,
+      isCustom: false,
+      returnTab,
+    });
+  };
+
+  const startHangulListeningQuiz = (returnTab: MainTab) => {
+    setSubView({
+      type: 'listeningQuiz',
+      title: '韓文 40 音聽音辨字',
+      questions: buildHangulQuizQuestions(),
+      isCustom: true,
+      returnTab,
+    });
+  };
+
+  const startRandom700Quiz = (returnTab: MainTab) => {
+    setSubView({
+      type: 'listeningQuiz',
+      title: '700 詞庫隨機抽考',
+      questions: buildVocabToZhQuestions(),
+      isCustom: true,
+      returnTab,
+    });
+  };
+
+  const startReverseZhToKrQuiz = (returnTab: MainTab) => {
+    setSubView({
+      type: 'vocabQuiz',
+      title: '中翻韓逆向拼讀測驗',
+      questions: buildZhToVocabQuestions(),
+      isCustom: true,
+      returnTab,
+    });
+  };
+
+  const startTravelScenarioQuiz = (returnTab: MainTab) => {
+    setSubView({
+      type: 'vocabQuiz',
+      title: '旅遊實境情境快問快答',
+      questions: buildTravelQuizQuestions(),
+      isCustom: true,
+      returnTab,
+    });
+  };
+
+  const handleQuizComplete = (record: QuizRecord, returnTab: MainTab) => {
+    recordQuizCompletion(record);
+    setSubView({ type: 'quizResult', returnTab });
+  };
+
+  const handleRetryFromResult = (returnTab: MainTab) => {
+    const title = lastQuizRecord.title;
+    if (title === '韓文 40 音聽音辨字') {
+      startHangulListeningQuiz(returnTab);
+    } else if (title === '700 詞庫隨機抽考') {
+      startRandom700Quiz(returnTab);
+    } else if (title === '中翻韓逆向拼讀測驗') {
+      startReverseZhToKrQuiz(returnTab);
+    } else if (title === '旅遊實境情境快問快答') {
+      startTravelScenarioQuiz(returnTab);
+    } else if (lastQuizRecord.kind === 'listening') {
+      startDailyListeningQuiz(returnTab);
+    } else {
+      startVocabMatchQuiz(returnTab);
+    }
+  };
+
+  if (subView.type === 'hangul') {
+    return (
+      <HangulChart
+        onBack={() => navigateToTab(subView.returnTab)}
+        onGoHome={() => navigateToTab('home')}
+      />
+    );
+  }
+
+  if (subView.type === 'unitDetail') {
+    return (
+      <UnitDetail
+        unitKey={subView.unitKey}
+        studiedCards={learningStats.unitStudied[subView.unitKey] ?? {}}
+        progress={derived.getUnitProgress(subView.unitKey)}
+        onBack={() => navigateToTab(subView.returnTab)}
+        onGoHome={() => navigateToTab('home')}
+        onStartFlashcards={(uk) => openStudy(uk, subView.returnTab)}
+        onStartUnitQuiz={() => startVocabMatchQuiz(subView.returnTab)}
+      />
+    );
+  }
+
+  if (subView.type === 'study') {
+    return (
+      <FlashcardStudy
+        unitKey={subView.unitKey}
+        bookmarkedCards={bookmarkedCards}
+        onToggleBookmark={toggleCardBookmark}
+        onMarkCardStudied={markCardStudied}
+        onBack={() => navigateToTab(subView.returnTab)}
+        onGoHome={() => navigateToTab('home')}
+        onStartQuiz={() => startVocabMatchQuiz(subView.returnTab)}
+      />
+    );
+  }
+
+  if (subView.type === 'listeningQuiz') {
+    return (
+      <ListeningQuiz
+        title={subView.title}
+        questions={subView.questions}
+        isCustom={subView.isCustom}
+        onBack={() => navigateToTab(subView.returnTab)}
+        onGoHome={() => navigateToTab('home')}
+        onComplete={(record) => handleQuizComplete(record, subView.returnTab)}
+      />
+    );
+  }
+
+  if (subView.type === 'vocabQuiz') {
+    return (
+      <VocabQuiz
+        title={subView.title}
+        questions={subView.questions}
+        isCustom={subView.isCustom}
+        onBack={() => navigateToTab(subView.returnTab)}
+        onGoHome={() => navigateToTab('home')}
+        onComplete={(record) => handleQuizComplete(record, subView.returnTab)}
+      />
+    );
+  }
+
+  if (subView.type === 'quizResult') {
+    const returnLabel =
+      subView.returnTab === 'quiz' ? '返回測驗' : '返回主頁';
+    return (
+      <QuizResult
+        record={lastQuizRecord}
+        returnLabel={returnLabel}
+        onRetry={() => handleRetryFromResult(subView.returnTab)}
+        onBack={() => navigateToTab(subView.returnTab)}
+        onGoHome={() => navigateToTab('home')}
+      />
+    );
+  }
+
+  if (subView.type === 'vocabLibrary') {
+    return (
+      <VocabLibrary
+        masteredVocab={masteredVocab}
+        vlCount={derived.vlCount}
+        onToggleMastered={toggleVocabMastered}
+        onBack={() => navigateToTab(subView.returnTab)}
+        onGoHome={() => navigateToTab('home')}
+      />
+    );
+  }
+
+  return (
+    <NavigationShell activeTab={activeTab} onSelectTab={navigateToTab}>
+      {activeTab === 'home' && (
+        <LearningHome
+          todayMins={derived.todayMins}
+          todayPct={derived.todayPct}
+          todayGoalReached={derived.todayGoalReached}
+          masteredTotal={derived.masteredTotal}
+          unit02Pct={derived.getUnitProgress('unit02').pct}
+          onNavigateTab={navigateToTab}
+          onStartStudy={(uk) => openStudy(uk, 'home')}
+          onOpenHangulChart={() => openHangulChart('home')}
+          onStartDailyListeningQuiz={() => startDailyListeningQuiz('home')}
+          onStartVocabMatchQuiz={() => startVocabMatchQuiz('home')}
+        />
+      )}
+
+      {activeTab === 'lessons' && (
+        <CourseList
+          getUnitProgress={derived.getUnitProgress}
+          onOpenHangulChart={() => openHangulChart('lessons')}
+          onOpenUnitDetail={(uk) => openUnitDetail(uk, 'lessons')}
+          onStartStudy={(uk) => openStudy(uk, 'lessons')}
+          onOpenVocabLibrary={() => openVocabLibrary('lessons')}
+        />
+      )}
+
+      {activeTab === 'quiz' && (
+        <QuizHub
+          accPct={derived.accPct}
+          quizCount={derived.quizCount}
+          reviewCount={derived.reviewCount}
+          todayGoalReached={derived.todayGoalReached}
+          onOpenLastResult={() =>
+            setSubView({ type: 'quizResult', returnTab: 'quiz' })
+          }
+          onStartDailyListeningQuiz={() => startDailyListeningQuiz('quiz')}
+          onStartVocabMatchQuiz={() => startVocabMatchQuiz('quiz')}
+          onStartReviewStudy={(uk) => openStudy(uk, 'quiz')}
+          onStartHangulListeningQuiz={() => startHangulListeningQuiz('quiz')}
+          onStartRandom700Quiz={() => startRandom700Quiz('quiz')}
+          onStartReverseZhToKrQuiz={() => startReverseZhToKrQuiz('quiz')}
+          onStartTravelScenarioQuiz={() => startTravelScenarioQuiz('quiz')}
+        />
+      )}
+
+      {activeTab === 'progress' && (
+        <LearningProgress
+          totalMins={derived.totalMins}
+          avgDaily={derived.avgDaily}
+          deltaPct={derived.deltaPct}
+          sundayBarHeightPx={derived.sundayBarHeightPx}
+          todayGoalReached={derived.todayGoalReached}
+          masteredTotal={derived.masteredTotal}
+          weeklyAdded={derived.weeklyAdded}
+          accPct={derived.accPct}
+          quizCount={derived.quizCount}
+          reviewCount={derived.reviewCount}
+          getUnitProgress={derived.getUnitProgress}
+          onOpenHangulChart={() => openHangulChart('progress')}
+          onOpenUnitDetail={(uk) => openUnitDetail(uk, 'progress')}
+          onStartStudy={(uk) => openStudy(uk, 'progress')}
+        />
+      )}
+    </NavigationShell>
+  );
+}

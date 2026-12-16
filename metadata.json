@@ -1,0 +1,6 @@
+{
+  "name": "MalBit 말빛 — 韓語旅行與基礎學習",
+  "description": "專為繁體中文使用者設計的韓語學習應用，整合韓文 40 音發音表、10 大主題情境字卡、700 必學單詞庫與多元互動測驗。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

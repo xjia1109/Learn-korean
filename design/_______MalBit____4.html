@@ -1,0 +1,332 @@
+<!DOCTYPE html><html lang="zh-Hant"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>測驗結果 — MalBit 말빛</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="966bd44db5b74bdb===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#2D6A4F',
+        'on-success': '#FFFFFF',
+        'warning': '#B56100',
+        'on-warning': '#060606',
+        'light-primary': '#33450D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#4A5D23',
+        'light-on-primary-container': '#BED58E',
+        'light-secondary': '#904D00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FE932C',
+        'light-on-secondary-container': '#663500',
+        'light-tertiary': '#5A3059',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#744772',
+        'light-on-tertiary-container': '#F3BBED',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF9F5',
+        'light-on-background': '#1B1C1A',
+        'light-surface': '#FAF9F5',
+        'light-surface-dim': '#DBDAD6',
+        'light-surface-bright': '#FAF9F5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F4F0',
+        'light-surface-container': '#EFEEEA',
+        'light-surface-container-high': '#E9E8E4',
+        'light-surface-container-highest': '#E3E2DF',
+        'light-on-surface': '#1B1C1A',
+        'light-surface-variant': '#E2E4D4',
+        'light-on-surface-variant': '#45483C',
+        'light-outline': '#76786B',
+        'light-outline-variant': '#C6C8B8',
+        'light-inverse-surface': '#30312E',
+        'light-inverse-on-surface': '#F2F1ED',
+        'light-inverse-primary': '#B8CF88',
+        'dark-primary': '#B8CF88',
+        'dark-on-primary': '#253600',
+        'dark-primary-container': '#4A5D23',
+        'dark-on-primary-container': '#BED58E',
+        'dark-secondary': '#FFB77D',
+        'dark-on-secondary': '#4D2600',
+        'dark-secondary-container': '#D97707',
+        'dark-on-secondary-container': '#3C1C00',
+        'dark-tertiary': '#EDB5E7',
+        'dark-on-tertiary': '#492149',
+        'dark-tertiary-container': '#744772',
+        'dark-on-tertiary-container': '#F3BBED',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121412',
+        'dark-on-background': '#E3E2DF',
+        'dark-surface': '#121412',
+        'dark-surface-dim': '#121412',
+        'dark-surface-bright': '#383937',
+        'dark-surface-container-lowest': '#0D0F0D',
+        'dark-surface-container-low': '#1B1C1A',
+        'dark-surface-container': '#1F201E',
+        'dark-surface-container-high': '#292A28',
+        'dark-surface-container-highest': '#343533',
+        'dark-on-surface': '#E3E2DF',
+        'dark-surface-variant': '#45483C',
+        'dark-on-surface-variant': '#C6C8B8',
+        'dark-outline': '#8F9284',
+        'dark-outline-variant': '#45483C',
+        'dark-inverse-surface': '#E3E2DF',
+        'dark-inverse-on-surface': '#30312E',
+        'dark-inverse-primary': '#52652A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'hangul': ['"Noto Sans KR"', 'sans-serif'],
+        'headline': ['"Noto Sans TC"', 'sans-serif'],
+        'title': ['"Noto Sans TC"', 'sans-serif'],
+        'body': ['"Noto Sans TC"', 'sans-serif'],
+        'label': ['"Noto Sans TC"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'hangul-hero': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&amp;family=Noto+Sans+TC:wght@400;500;600;700&amp;family=Outfit:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface antialiased">
+  <div class="min-h-screen max-w-md mx-auto bg-light-surface flex flex-col justify-between">
+    <div id="active-view" class="flex-1 flex flex-col justify-between">
+    <!-- Contextual Header -->
+    <header class="px-page-margin pt-gutter-xl pb-gutter-md flex items-center justify-between gap-gutter-md">
+      <!-- COMPONENT: button-icon -->
+      <button id="result-close-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="返回測驗中心" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest text-light-primary border border-light-outline-variant transition-colors duration-state-change ease-state-change hover:bg-light-surface-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary active:scale-95">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">close</span>
+      </button>
+
+      <h1 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">測驗結果</h1>
+
+      <!-- COMPONENT: button-icon -->
+      <a href="../home/LearningHome.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="返回首頁" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest text-light-primary border border-light-outline-variant transition-colors duration-state-change ease-state-change hover:bg-light-surface-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary active:scale-95">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">home</span>
+      </a>
+    </header>
+
+    <!-- Main Result Content -->
+    <main class="px-page-margin py-gutter-md flex-1 flex flex-col gap-gutter-xl">
+      <!-- Score Hero Card -->
+      <!-- COMPONENT: card-elevated -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-xl flex flex-col items-center text-center gap-gutter-md">
+        <!-- COMPONENT: badge-status -->
+        <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-surface-variant text-light-primary">
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">今日目標已達成</span>
+        </span>
+
+        <div class="flex items-baseline gap-gutter-xs pt-gutter-xs">
+          <span class="font-display text-display-lg-mobile text-light-primary tabular-nums" data-design-text-token="display-lg-mobile">90%</span>
+        </div>
+
+        <p class="font-body text-body-md text-light-on-surface text-balance" data-design-text-token="body-md">太棒了，珮嘉！你在本次測驗答對 9 / 10 題。</p>
+
+        <div class="w-full pt-gutter-md border-t border-light-outline-variant grid grid-cols-2 gap-gutter-md">
+          <div class="flex flex-col items-center gap-gutter-xs">
+            <span class="font-display text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">3 分 12 秒</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">本次耗時</span>
+          </div>
+          <div class="flex flex-col items-center gap-gutter-xs">
+            <span class="font-display text-title-md text-light-primary tabular-nums" data-design-text-token="title-md">+9 個</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">熟練單字</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Missed Word Review Card -->
+      <section aria-labelledby="review-heading" class="flex flex-col gap-gutter-md">
+        <h2 id="review-heading" class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">本回合須留意單字</h2>
+
+        <!-- COMPONENT: card-elevated -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-baseline gap-gutter-sm">
+              <span class="font-hangul text-headline-md text-light-on-surface" lang="ko" data-design-text-token="headline-md">영수증</span>
+              <span class="font-display text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">yeong-su-jeung</span>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">收據、發票 · 結帳常用詞彙</p>
+          </div>
+
+          <!-- COMPONENT: button-icon -->
+          <button id="result-speak-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="播放單字發音" class="inline-flex items-center justify-center w-10 h-10 shrink-0 rounded-full bg-light-surface-container-lowest text-light-primary border border-light-outline-variant transition-colors duration-state-change ease-state-change hover:bg-light-surface-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary active:scale-95">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">volume_up</span>
+          </button>
+        </article>
+      </section>
+    </main>
+
+    <!-- Bottom Action Bar -->
+    <footer class="px-page-margin pb-gutter-xl pt-gutter-md grid grid-cols-2 gap-gutter-md">
+      <!-- COMPONENT: button-secondary -->
+      <button id="retry-quiz-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant px-gutter-lg py-gutter-md rounded-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary active:scale-[0.98]">
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">再測驗一次</span>
+      </button>
+
+      <!-- COMPONENT: button-primary -->
+      <button id="back-home-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm bg-light-primary text-light-on-primary px-gutter-lg py-gutter-md rounded-md transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary active:scale-[0.98]">
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">返回主頁</span>
+      </button>
+    </footer>
+    </div>
+
+    <!-- Return Destination View (Hidden by default) -->
+    <div id="return-view" class="hidden flex-1 flex flex-col justify-between pb-gutter-xl">
+      <header class="px-page-margin pt-gutter-xl pb-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="font-display text-label-sm text-light-primary tracking-wide uppercase" data-design-text-token="label-sm">MalBit</span>
+            <span class="font-hangul text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">말빛</span>
+          </div>
+          <h2 id="return-view-title" class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">早安，珮嘉</h2>
+        </div>
+        <button id="return-resume-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">回到測驗結果</span>
+        </button>
+      </header>
+
+      <div class="px-page-margin flex-1 flex flex-col gap-section">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-md">
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">今日目標</span>
+          <div class="flex items-baseline gap-gutter-xs">
+            <span class="font-display text-display-lg-mobile text-light-on-surface tabular-nums" data-design-text-token="display-lg-mobile">10</span>
+            <span class="font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">/ 10 分鐘</span>
+          </div>
+          <p class="font-body text-body-sm text-light-primary" data-design-text-token="body-sm">太棒了，今日學習目標已達成！</p>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-md">
+          <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">近期測驗表現</span>
+          <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">平均正確率 88%</h3>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">可隨時點選上方按鈕回到本次測驗結果。</p>
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var activeView = document.getElementById('active-view');
+      var returnView = document.getElementById('return-view');
+      var returnTitle = document.getElementById('return-view-title');
+      var resumeBtn = document.getElementById('return-resume-btn');
+
+      function showReturnView(titleText) {
+        if (returnTitle && titleText) returnTitle.textContent = titleText;
+        if (activeView) activeView.classList.add('hidden');
+        if (returnView) returnView.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+
+      var closeBtn = document.getElementById('result-close-btn');
+      if (closeBtn) closeBtn.addEventListener('click', function () { showReturnView('測驗中心'); });
+
+      var retryBtn = document.getElementById('retry-quiz-btn');
+      if (retryBtn) retryBtn.addEventListener('click', function () { window.location.href = 'VocabQuiz.html'; });
+
+      var homeBtn = document.getElementById('back-home-btn');
+      if (homeBtn) homeBtn.addEventListener('click', function () { showReturnView('早安，珮嘉'); });
+
+      var topHomeBtn = document.querySelector('a[aria-label="返回首頁"]');
+      if (topHomeBtn) {
+        topHomeBtn.addEventListener('click', function (e) {
+          e.preventDefault();
+          showReturnView('早安，珮嘉');
+        });
+      }
+
+      if (resumeBtn) {
+        resumeBtn.addEventListener('click', function () {
+          if (returnView) returnView.classList.add('hidden');
+          if (activeView) activeView.classList.remove('hidden');
+          window.scrollTo({ top: 0, behavior: 'instant' });
+        });
+      }
+
+      var speakBtn = document.getElementById('result-speak-btn');
+      if (speakBtn) {
+        speakBtn.addEventListener('click', function () {
+          if ('speechSynthesis' in window) {
+            try {
+              var utter = new SpeechSynthesisUtterance('영수증');
+              utter.lang = 'ko-KR';
+              window.speechSynthesis.cancel();
+              window.speechSynthesis.speak(utter);
+            } catch (e) {}
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

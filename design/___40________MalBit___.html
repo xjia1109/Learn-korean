@@ -1,0 +1,442 @@
+<!DOCTYPE html><html lang="zh-Hant"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>韓文 40 音發音表 — MalBit 말빛</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="966bd44db5b74bdb===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#2D6A4F',
+        'on-success': '#FFFFFF',
+        'warning': '#B56100',
+        'on-warning': '#060606',
+        'light-primary': '#33450D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#4A5D23',
+        'light-on-primary-container': '#BED58E',
+        'light-secondary': '#904D00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FE932C',
+        'light-on-secondary-container': '#663500',
+        'light-tertiary': '#5A3059',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#744772',
+        'light-on-tertiary-container': '#F3BBED',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF9F5',
+        'light-on-background': '#1B1C1A',
+        'light-surface': '#FAF9F5',
+        'light-surface-dim': '#DBDAD6',
+        'light-surface-bright': '#FAF9F5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F4F0',
+        'light-surface-container': '#EFEEEA',
+        'light-surface-container-high': '#E9E8E4',
+        'light-surface-container-highest': '#E3E2DF',
+        'light-on-surface': '#1B1C1A',
+        'light-surface-variant': '#E2E4D4',
+        'light-on-surface-variant': '#45483C',
+        'light-outline': '#76786B',
+        'light-outline-variant': '#C6C8B8',
+        'light-inverse-surface': '#30312E',
+        'light-inverse-on-surface': '#F2F1ED',
+        'light-inverse-primary': '#B8CF88',
+        'dark-primary': '#B8CF88',
+        'dark-on-primary': '#253600',
+        'dark-primary-container': '#4A5D23',
+        'dark-on-primary-container': '#BED58E',
+        'dark-secondary': '#FFB77D',
+        'dark-on-secondary': '#4D2600',
+        'dark-secondary-container': '#D97707',
+        'dark-on-secondary-container': '#3C1C00',
+        'dark-tertiary': '#EDB5E7',
+        'dark-on-tertiary': '#492149',
+        'dark-tertiary-container': '#744772',
+        'dark-on-tertiary-container': '#F3BBED',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121412',
+        'dark-on-background': '#E3E2DF',
+        'dark-surface': '#121412',
+        'dark-surface-dim': '#121412',
+        'dark-surface-bright': '#383937',
+        'dark-surface-container-lowest': '#0D0F0D',
+        'dark-surface-container-low': '#1B1C1A',
+        'dark-surface-container': '#1F201E',
+        'dark-surface-container-high': '#292A28',
+        'dark-surface-container-highest': '#343533',
+        'dark-on-surface': '#E3E2DF',
+        'dark-surface-variant': '#45483C',
+        'dark-on-surface-variant': '#C6C8B8',
+        'dark-outline': '#8F9284',
+        'dark-outline-variant': '#45483C',
+        'dark-inverse-surface': '#E3E2DF',
+        'dark-inverse-on-surface': '#30312E',
+        'dark-inverse-primary': '#52652A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'hangul': ['"Noto Sans KR"', 'sans-serif'],
+        'headline': ['"Noto Sans TC"', 'sans-serif'],
+        'title': ['"Noto Sans TC"', 'sans-serif'],
+        'body': ['"Noto Sans TC"', 'sans-serif'],
+        'label': ['"Noto Sans TC"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'hangul-hero': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&amp;family=Noto+Sans+TC:wght@400;500;600;700&amp;family=Outfit:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface antialiased">
+  <div class="min-h-screen max-w-md mx-auto bg-light-surface flex flex-col">
+    <div id="active-view" class="flex-1 flex flex-col">
+    <!-- Contextual Header -->
+    <header class="px-page-margin pt-gutter-xl pb-gutter-lg flex items-center justify-between gap-gutter-md">
+      <!-- COMPONENT: button-icon -->
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="返回課程列表" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest text-light-primary border border-light-outline-variant transition-colors duration-state-change ease-state-change hover:bg-light-surface-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary active:scale-95">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">arrow_back</span>
+      </button>
+
+      <div class="flex flex-col items-center gap-gutter-xs">
+        <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">單元 01 · 基礎發音</span>
+        <h1 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">韓文 40 音發音表</h1>
+      </div>
+
+      <!-- COMPONENT: button-icon -->
+      <a href="../home/LearningHome.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="返回首頁" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest text-light-primary border border-light-outline-variant transition-colors duration-state-change ease-state-change hover:bg-light-surface-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary active:scale-95">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">home</span>
+      </a>
+    </header>
+
+    <!-- Main Content -->
+    <main class="px-page-margin pb-gutter-xl flex-1 flex flex-col gap-gutter-xl">
+      <!-- Selected Character Detail Card -->
+      <!-- COMPONENT: card-elevated -->
+      <article aria-live="polite" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-xl flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-lg">
+          <div class="w-16 h-16 rounded-md bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center shrink-0">
+            <span id="detail-char" class="font-hangul text-hangul-hero text-light-primary" lang="ko" data-design-text-token="hangul-hero">ㄱ</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-baseline gap-gutter-sm">
+              <span id="detail-roman" class="font-display text-headline-md text-light-on-surface" data-design-text-token="headline-md">g / k</span>
+              <span id="detail-name" class="font-hangul text-body-sm text-light-on-surface-variant" lang="ko" data-design-text-token="body-sm">기역</span>
+            </div>
+            <p id="detail-tip" class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">字首時輕讀似「ㄎ/ㄍ」，字中濁化似「ㄍ」</p>
+          </div>
+        </div>
+
+        <!-- COMPONENT: button-icon -->
+        <button id="detail-speak-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="播放字母發音" class="inline-flex items-center justify-center w-10 h-10 shrink-0 rounded-full bg-light-surface-container-lowest text-light-primary border border-light-outline-variant transition-colors duration-state-change ease-state-change hover:bg-light-surface-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary active:scale-95">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">volume_up</span>
+        </button>
+      </article>
+
+      <!-- Consonant / Vowel Segmented Tabs -->
+      <!-- COMPONENT: tabs-horizontal -->
+      <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="flex flex-col gap-gutter-lg">
+        <div role="tablist" aria-label="字母分類" class="inline-flex self-start p-gutter-xs bg-light-surface-container rounded-md border border-light-outline-variant gap-gutter-xs">
+          <button role="tab" id="tab-consonants" aria-selected="true" aria-controls="panel-consonants" tabindex="0" class="chart-tab px-gutter-lg py-gutter-sm rounded bg-light-surface-container-lowest text-light-primary border border-light-outline-variant transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-lg tabular-nums" data-design-text-token="label-lg">基本子音 (14)</span>
+          </button>
+          <button role="tab" id="tab-vowels" aria-selected="false" aria-controls="panel-vowels" tabindex="-1" class="chart-tab px-gutter-lg py-gutter-sm rounded text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-lg tabular-nums" data-design-text-token="label-lg">基本母音 (10)</span>
+          </button>
+        </div>
+
+        <!-- Consonants Grid Panel -->
+        <div role="tabpanel" id="panel-consonants" aria-labelledby="tab-consonants" tabindex="0">
+          <div id="consonants-grid" class="grid grid-cols-4 gap-gutter-sm"></div>
+        </div>
+
+        <!-- Vowels Grid Panel -->
+        <div role="tabpanel" id="panel-vowels" aria-labelledby="tab-vowels" tabindex="0" class="hidden">
+          <div id="vowels-grid" class="grid grid-cols-4 gap-gutter-sm"></div>
+        </div>
+      </div>
+    </main>
+    </div>
+
+    <!-- Return Destination View (Hidden by default) -->
+    <div id="return-view" class="hidden flex-1 flex flex-col justify-between pb-gutter-xl">
+      <header class="px-page-margin pt-gutter-xl pb-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="font-display text-label-sm text-light-primary tracking-wide uppercase" data-design-text-token="label-sm">MalBit</span>
+            <span class="font-hangul text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">말빛</span>
+          </div>
+          <h2 id="return-view-title" class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">早安，珮嘉</h2>
+        </div>
+        <button id="return-resume-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">回到 40 音表</span>
+        </button>
+      </header>
+
+      <div class="px-page-margin flex-1 flex flex-col gap-section">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-md">
+          <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">單元 01 · 基礎發音</span>
+          <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">韓文 40 音與子母音</h3>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">已完成 5 / 5 課 · 可隨時點選上方按鈕繼續複習發音。</p>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-md">
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">今日學習進度</span>
+          <div class="flex items-baseline gap-gutter-xs">
+            <span class="font-display text-display-lg-mobile text-light-on-surface tabular-nums" data-design-text-token="display-lg-mobile">7</span>
+            <span class="font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">/ 10 分鐘</span>
+          </div>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">連續學習 7 天 · 已掌握 148 個單字</p>
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var consonants = [
+        { ch: 'ㄱ', roman: 'g / k', name: '기역', speak: '가', tip: '字首時輕讀似「ㄎ/ㄍ」，字中濁化似「ㄍ」' },
+        { ch: 'ㄴ', roman: 'n', name: '니은', speak: '나', tip: '舌尖輕抵上齒齦，發音近似注音「ㄋ」' },
+        { ch: 'ㄷ', roman: 'd / t', name: '디귿', speak: '다', tip: '字首輕讀似「ㄊ/ㄉ」，字中濁化似「ㄉ」' },
+        { ch: 'ㄹ', roman: 'r / l', name: '리을', speak: '라', tip: '在母音間輕彈舌似「r」，字尾似「l」' },
+        { ch: 'ㅁ', roman: 'm', name: '미음', speak: '마', tip: '雙唇輕閉鼻音，發音近似注音「ㄇ」' },
+        { ch: 'ㅂ', roman: 'b / p', name: '비읍', speak: '바', tip: '字首輕讀似「ㄆ/ㄅ」，字中濁化似「ㄅ」' },
+        { ch: 'ㅅ', roman: 's', name: '시옷', speak: '사', tip: '輕送氣擦音，遇「ㅣ」時近似注音「ㄒ」' },
+        { ch: 'ㅇ', roman: 'ng / -', name: '이응', speak: '아', tip: '在字首不發音，在字尾（終聲）發「ng」' },
+        { ch: 'ㅈ', roman: 'j', name: '지읒', speak: '자', tip: '舌面輕抵硬顎，近似不送氣「ㄐ/ㄓ」' },
+        { ch: 'ㅊ', roman: 'ch', name: '치읓', speak: '차', tip: '「ㅈ」的強送氣音，近似「ㄑ/ㄔ」' },
+        { ch: 'ㅋ', roman: 'k', name: '키읔', speak: '카', tip: '「ㄱ」的強送氣音，明確送氣似「ㄎ」' },
+        { ch: 'ㅌ', roman: 't', name: '티읕', speak: '타', tip: '「ㄷ」的強送氣音，明確送氣似「ㄊ」' },
+        { ch: 'ㅍ', roman: 'p', name: '피읖', speak: '파', tip: '「ㅂ」的強送氣音，明確送氣似「ㄆ」' },
+        { ch: 'ㅎ', roman: 'h', name: '히읗', speak: '하', tip: '喉部輕吐氣，發音近似注音「ㄏ」' }
+      ];
+
+      var vowels = [
+        { ch: 'ㅏ', roman: 'a', name: '아', speak: '아', tip: '嘴巴自然張大，近似注音「ㄚ」' },
+        { ch: 'ㅑ', roman: 'ya', name: '야', speak: '야', tip: '「ㅣ」滑向「ㅏ」，近似「ㄧㄚ」' },
+        { ch: 'ㅓ', roman: 'eo', name: '어', speak: '어', tip: '口型較「ㅏ」略圓且放鬆，近似「ㄛ」' },
+        { ch: 'ㅕ', roman: 'yeo', name: '여', speak: '여', tip: '「ㅣ」滑向「ㅓ」，近似「ㄧㄛ」' },
+        { ch: 'ㅗ', roman: 'o', name: '오', speak: '오', tip: '雙唇向前突出成圓形，近似「ㄡ」' },
+        { ch: 'ㅛ', roman: 'yo', name: '요', speak: '요', tip: '「ㅣ」滑向「ㅗ」，近似「ㄧㄡ」' },
+        { ch: 'ㅜ', roman: 'u', name: '우', speak: '우', tip: '雙唇噘圓，發音近似注音「ㄨ」' },
+        { ch: 'ㅠ', roman: 'yu', name: '유', speak: '유', tip: '「ㅣ」滑向「ㅜ」，近似「ㄧㄨ」' },
+        { ch: 'ㅡ', roman: 'eu', name: '으', speak: '으', tip: '嘴角向兩側平拉，不圓唇發音' },
+        { ch: 'ㅣ', roman: 'i', name: '이', speak: '이', tip: '嘴角向兩側拉開，近似注音「ㄧ」' }
+      ];
+
+      var activeChar = 'ㄱ';
+      var activeSpeak = '가';
+
+      var detailChar = document.getElementById('detail-char');
+      var detailRoman = document.getElementById('detail-roman');
+      var detailName = document.getElementById('detail-name');
+      var detailTip = document.getElementById('detail-tip');
+      var detailSpeakBtn = document.getElementById('detail-speak-btn');
+      var consonantsGrid = document.getElementById('consonants-grid');
+      var vowelsGrid = document.getElementById('vowels-grid');
+
+      function speakKorean(text) {
+        if ('speechSynthesis' in window) {
+          try {
+            var utter = new SpeechSynthesisUtterance(text);
+            utter.lang = 'ko-KR';
+            window.speechSynthesis.cancel();
+            window.speechSynthesis.speak(utter);
+          } catch (e) {}
+        }
+      }
+
+      function selectItem(item) {
+        activeChar = item.ch;
+        activeSpeak = item.speak;
+        detailChar.textContent = item.ch;
+        detailRoman.textContent = item.roman;
+        detailName.textContent = item.name;
+        detailTip.textContent = item.tip;
+        updateTileHighlights();
+        speakKorean(item.speak);
+      }
+
+      function createGrid(container, list) {
+        list.forEach(function (item) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('data-ch', item.ch);
+          btn.className = 'char-tile rounded-md p-gutter-md border flex flex-col items-center justify-center gap-gutter-xs transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary';
+          var chSpan = document.createElement('span');
+          chSpan.className = 'font-hangul text-headline-lg text-light-on-surface';
+          chSpan.setAttribute('lang', 'ko');
+          chSpan.setAttribute('data-design-text-token', 'headline-lg');
+          chSpan.textContent = item.ch;
+
+          var romSpan = document.createElement('span');
+          romSpan.className = 'font-display text-label-sm text-light-on-surface-variant';
+          romSpan.setAttribute('data-design-text-token', 'label-sm');
+          romSpan.textContent = item.roman;
+
+          btn.appendChild(chSpan);
+          btn.appendChild(romSpan);
+          btn.addEventListener('click', function () { selectItem(item); });
+          container.appendChild(btn);
+        });
+      }
+
+      function updateTileHighlights() {
+        var tiles = document.querySelectorAll('.char-tile');
+        tiles.forEach(function (tile) {
+          if (tile.getAttribute('data-ch') === activeChar) {
+            tile.classList.add('bg-light-surface-variant', 'border-light-primary');
+            tile.classList.remove('bg-light-surface-container-lowest', 'border-light-outline-variant');
+          } else {
+            tile.classList.remove('bg-light-surface-variant', 'border-light-primary');
+            tile.classList.add('bg-light-surface-container-lowest', 'border-light-outline-variant');
+          }
+        });
+      }
+
+      createGrid(consonantsGrid, consonants);
+      createGrid(vowelsGrid, vowels);
+      updateTileHighlights();
+
+      if (detailSpeakBtn) {
+        detailSpeakBtn.addEventListener('click', function () {
+          speakKorean(activeSpeak);
+        });
+      }
+
+      var tabConsonants = document.getElementById('tab-consonants');
+      var tabVowels = document.getElementById('tab-vowels');
+      var panelConsonants = document.getElementById('panel-consonants');
+      var panelVowels = document.getElementById('panel-vowels');
+
+      function switchTab(showConsonants) {
+        tabConsonants.setAttribute('aria-selected', showConsonants ? 'true' : 'false');
+        tabVowels.setAttribute('aria-selected', showConsonants ? 'false' : 'true');
+        if (showConsonants) {
+          tabConsonants.classList.add('bg-light-surface-container-lowest', 'text-light-primary', 'border', 'border-light-outline-variant');
+          tabConsonants.classList.remove('text-light-on-surface-variant');
+          tabVowels.classList.remove('bg-light-surface-container-lowest', 'text-light-primary', 'border', 'border-light-outline-variant');
+          tabVowels.classList.add('text-light-on-surface-variant');
+          panelConsonants.classList.remove('hidden');
+          panelVowels.classList.add('hidden');
+        } else {
+          tabVowels.classList.add('bg-light-surface-container-lowest', 'text-light-primary', 'border', 'border-light-outline-variant');
+          tabVowels.classList.remove('text-light-on-surface-variant');
+          tabConsonants.classList.remove('bg-light-surface-container-lowest', 'text-light-primary', 'border', 'border-light-outline-variant');
+          tabConsonants.classList.add('text-light-on-surface-variant');
+          panelVowels.classList.remove('hidden');
+          panelConsonants.classList.add('hidden');
+        }
+      }
+
+      tabConsonants.addEventListener('click', function () { switchTab(true); });
+      tabVowels.addEventListener('click', function () { switchTab(false); });
+
+      var activeView = document.getElementById('active-view');
+      var returnView = document.getElementById('return-view');
+      var returnTitle = document.getElementById('return-view-title');
+      var resumeBtn = document.getElementById('return-resume-btn');
+
+      function showReturnView(titleText) {
+        if (returnTitle && titleText) returnTitle.textContent = titleText;
+        if (activeView) activeView.classList.add('hidden');
+        if (returnView) returnView.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+
+      var backBtn = document.querySelector('button[aria-label="返回課程列表"]');
+      if (backBtn) {
+        backBtn.addEventListener('click', function () {
+          showReturnView('全部課程');
+        });
+      }
+
+      var homeBtn = document.querySelector('a[aria-label="返回首頁"]');
+      if (homeBtn) {
+        homeBtn.addEventListener('click', function (e) {
+          e.preventDefault();
+          showReturnView('早安，珮嘉');
+        });
+      }
+
+      if (resumeBtn) {
+        resumeBtn.addEventListener('click', function () {
+          if (returnView) returnView.classList.add('hidden');
+          if (activeView) activeView.classList.remove('hidden');
+          window.scrollTo({ top: 0, behavior: 'instant' });
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,464 @@
+<!DOCTYPE html><html lang="zh-Hant"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>測驗中心 — MalBit 말빛</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="966bd44db5b74bdb===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#2D6A4F',
+        'on-success': '#FFFFFF',
+        'warning': '#B56100',
+        'on-warning': '#060606',
+        'light-primary': '#33450D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#4A5D23',
+        'light-on-primary-container': '#BED58E',
+        'light-secondary': '#904D00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FE932C',
+        'light-on-secondary-container': '#663500',
+        'light-tertiary': '#5A3059',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#744772',
+        'light-on-tertiary-container': '#F3BBED',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF9F5',
+        'light-on-background': '#1B1C1A',
+        'light-surface': '#FAF9F5',
+        'light-surface-dim': '#DBDAD6',
+        'light-surface-bright': '#FAF9F5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F4F0',
+        'light-surface-container': '#EFEEEA',
+        'light-surface-container-high': '#E9E8E4',
+        'light-surface-container-highest': '#E3E2DF',
+        'light-on-surface': '#1B1C1A',
+        'light-surface-variant': '#E2E4D4',
+        'light-on-surface-variant': '#45483C',
+        'light-outline': '#76786B',
+        'light-outline-variant': '#C6C8B8',
+        'light-inverse-surface': '#30312E',
+        'light-inverse-on-surface': '#F2F1ED',
+        'light-inverse-primary': '#B8CF88',
+        'dark-primary': '#B8CF88',
+        'dark-on-primary': '#253600',
+        'dark-primary-container': '#4A5D23',
+        'dark-on-primary-container': '#BED58E',
+        'dark-secondary': '#FFB77D',
+        'dark-on-secondary': '#4D2600',
+        'dark-secondary-container': '#D97707',
+        'dark-on-secondary-container': '#3C1C00',
+        'dark-tertiary': '#EDB5E7',
+        'dark-on-tertiary': '#492149',
+        'dark-tertiary-container': '#744772',
+        'dark-on-tertiary-container': '#F3BBED',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121412',
+        'dark-on-background': '#E3E2DF',
+        'dark-surface': '#121412',
+        'dark-surface-dim': '#121412',
+        'dark-surface-bright': '#383937',
+        'dark-surface-container-lowest': '#0D0F0D',
+        'dark-surface-container-low': '#1B1C1A',
+        'dark-surface-container': '#1F201E',
+        'dark-surface-container-high': '#292A28',
+        'dark-surface-container-highest': '#343533',
+        'dark-on-surface': '#E3E2DF',
+        'dark-surface-variant': '#45483C',
+        'dark-on-surface-variant': '#C6C8B8',
+        'dark-outline': '#8F9284',
+        'dark-outline-variant': '#45483C',
+        'dark-inverse-surface': '#E3E2DF',
+        'dark-inverse-on-surface': '#30312E',
+        'dark-inverse-primary': '#52652A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'hangul': ['"Noto Sans KR"', 'sans-serif'],
+        'headline': ['"Noto Sans TC"', 'sans-serif'],
+        'title': ['"Noto Sans TC"', 'sans-serif'],
+        'body': ['"Noto Sans TC"', 'sans-serif'],
+        'label': ['"Noto Sans TC"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'hangul-hero': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&amp;family=Noto+Sans+TC:wght@400;500;600;700&amp;family=Outfit:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface antialiased">
+  <div class="min-h-screen max-w-md mx-auto bg-light-surface flex flex-col justify-between pb-24">
+    <!-- Top Header (Shell Parity with LearningHome, CourseList, LearningProgress) -->
+    <header class="px-page-margin pt-gutter-xl pb-gutter-lg flex items-center justify-between gap-gutter-md">
+      <div class="flex flex-col gap-gutter-xs">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="font-display text-label-sm text-light-primary tracking-wide uppercase" data-design-text-token="label-sm">MalBit</span>
+          <span class="font-hangul text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">말빛</span>
+        </div>
+        <h1 id="shell-header-title" class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">測驗中心</h1>
+      </div>
+
+      <!-- COMPONENT: badge-numeric -->
+      <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" aria-label="連續學習 7 天" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-secondary">
+        <span class="material-symbols-outlined text-label-lg" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">local_fire_department</span>
+        <span class="font-display text-label-sm tabular-nums" data-design-text-token="label-sm">7 天</span>
+      </span>
+    </header>
+
+    <!-- Main Content -->
+    <main id="panel-main" class="px-page-margin flex-1 flex flex-col gap-section">
+      <!-- Section 1: 測驗表現摘要卡 -->
+      <section aria-labelledby="quiz-summary-heading" class="flex flex-col gap-gutter-md">
+        <h2 id="quiz-summary-heading" class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">近期測驗表現</h2>
+
+        <!-- COMPONENT: card-elevated -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-xl flex items-center justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">平均正確率</span>
+            <div class="flex items-baseline gap-gutter-xs">
+              <span class="font-display text-display-lg-mobile text-light-on-surface tabular-nums" data-design-text-token="display-lg-mobile">88%</span>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">本週已完成 12 次練習測驗</p>
+          </div>
+
+          <a href="QuizResult.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-primary hover:bg-light-surface-variant transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">上次結果</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+          </a>
+        </article>
+      </section>
+
+      <!-- Section 2: 選擇測驗模式 -->
+      <section aria-labelledby="quiz-modes-heading" class="flex flex-col gap-gutter-md">
+        <h2 id="quiz-modes-heading" class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">選擇測驗模式</h2>
+
+        <div class="flex flex-col gap-gutter-md">
+          <!-- Mode 1: Sentence & Listening Quiz -->
+          <!-- COMPONENT: card-interactive-2 -->
+          <div id="mode-sentence-quiz" role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex items-center justify-between gap-gutter-md cursor-pointer transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <div class="flex items-center gap-gutter-md">
+              <div class="w-11 h-11 rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center shrink-0 text-light-secondary">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">quiz</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-gutter-sm">
+                  <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">3 分鐘聽力詞彙測驗</h3>
+                  <!-- COMPONENT: badge-dot -->
+                  <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="今日推薦測驗" class="inline-block w-2 h-2 rounded-full bg-light-secondary"></span>
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">句型語意選擇 · 15 題</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-light-primary" aria-hidden="true">chevron_right</span>
+          </div>
+
+          <!-- Mode 2: Vocab Matching Quiz -->
+          <!-- COMPONENT: card-interactive-2 -->
+          <div id="mode-vocab-quiz" role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex items-center justify-between gap-gutter-md cursor-pointer transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <div class="flex items-center gap-gutter-md">
+              <div class="w-11 h-11 rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center shrink-0 text-light-primary">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">style</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">單字詞彙配對測驗</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">中韓單字四選一 · 10 題</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-light-primary" aria-hidden="true">chevron_right</span>
+          </div>
+
+          <!-- Mode 3: Review Weak Words -->
+          <!-- COMPONENT: card-interactive-2 -->
+          <div id="mode-review-quiz" role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex items-center justify-between gap-gutter-md cursor-pointer transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <div class="flex items-center gap-gutter-md">
+              <div class="w-11 h-11 rounded bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-center shrink-0 text-light-secondary">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">replay</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">待複習單字加強 · 12 個</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">專攻易錯旅行會話單字</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-light-primary" aria-hidden="true">chevron_right</span>
+          </div>
+
+          <!-- Mode 4: Hangul 40-Sound Listening -->
+          <div id="mode-hangul-quiz" role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex items-center justify-between gap-gutter-md cursor-pointer transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <div class="flex items-center gap-gutter-md">
+              <div class="w-11 h-11 rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center shrink-0 text-light-primary">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">hearing</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">韓文 40 音聽音辨字</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">聆聽子母音發音選出對應字母 · 10 題</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-light-primary" aria-hidden="true">chevron_right</span>
+          </div>
+
+          <!-- Mode 5: 700-Word Random Quiz -->
+          <div id="mode-random700-quiz" role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex items-center justify-between gap-gutter-md cursor-pointer transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <div class="flex items-center gap-gutter-md">
+              <div class="w-11 h-11 rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center shrink-0 text-light-secondary">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">shuffle</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">700 詞庫隨機抽考</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">從 700 個單詞隨機韓翻中 · 10 題</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-light-primary" aria-hidden="true">chevron_right</span>
+          </div>
+
+          <!-- Mode 6: Reverse CN->KR Quiz -->
+          <div id="mode-reverse-quiz" role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex items-center justify-between gap-gutter-md cursor-pointer transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <div class="flex items-center gap-gutter-md">
+              <div class="w-11 h-11 rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center shrink-0 text-light-primary">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">translate</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">中翻韓逆向拼讀測驗</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">看中文選出正確韓文與拼音 · 10 題</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-light-primary" aria-hidden="true">chevron_right</span>
+          </div>
+
+          <!-- Mode 7: Travel Scenario Quiz -->
+          <div id="mode-travel-quiz" role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex items-center justify-between gap-gutter-md cursor-pointer transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <div class="flex items-center gap-gutter-md">
+              <div class="w-11 h-11 rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center shrink-0 text-light-secondary">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">flight_takeoff</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">旅遊實境情境快問快答</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">機場、咖啡廳與購物詞彙模擬 · 10 題</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-light-primary" aria-hidden="true">chevron_right</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Hidden Sibling Panels for Live Tab Switching -->
+    <main id="panel-home" class="px-page-margin flex-1 flex flex-col gap-section hidden" aria-label="學習主頁">
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-xl flex items-center justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">今日目標</span>
+          <div class="flex items-baseline gap-gutter-xs">
+            <span class="font-display text-display-lg-mobile text-light-on-surface tabular-nums" data-design-text-token="display-lg-mobile">7</span>
+            <span class="font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">/ 10 分鐘</span>
+          </div>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">再完成 1 個小測驗即可達標</p>
+        </div>
+        <span class="font-display text-title-md text-light-primary tabular-nums" data-design-text-token="title-md">70%</span>
+      </article>
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-md">
+        <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">單元 02 · 旅行會話</span>
+        <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">首爾咖啡廳點餐</h2>
+        <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">아이스 아메리카노 주세요 · 請給我一杯冰美式咖啡</p>
+      </article>
+    </main>
+
+    <main id="panel-lessons" class="px-page-margin flex-1 flex flex-col gap-gutter-md hidden" aria-label="全部課程">
+      <a href="../courses/UnitDetail.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex items-center justify-between gap-gutter-md hover:bg-light-surface-container-low">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">單元 02 · 旅行會話</span>
+          <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">首爾咖啡廳點餐</h2>
+          <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">已完成 3 / 5 課 · 60%</p>
+        </div>
+        <span class="material-symbols-outlined text-light-primary" aria-hidden="true">chevron_right</span>
+      </a>
+      <a href="../lesson/FlashcardStudy.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex items-center justify-between gap-gutter-md hover:bg-light-surface-container-low">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">單元 03 · 旅行會話</span>
+          <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">機場與地鐵問路</h2>
+          <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">已完成 1 / 5 課 · 20%</p>
+        </div>
+        <span class="material-symbols-outlined text-light-outline" aria-hidden="true">chevron_right</span>
+      </a>
+    </main>
+
+    <main id="panel-progress" class="px-page-margin flex-1 flex flex-col gap-gutter-md hidden" aria-label="學習進度">
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">本週學習時間</span>
+        <div class="flex items-baseline gap-gutter-xs">
+          <span class="font-display text-display-lg-mobile text-light-on-surface tabular-nums" data-design-text-token="display-lg-mobile">68</span>
+          <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">分鐘</span>
+        </div>
+        <p class="font-body text-body-sm text-light-primary tabular-nums" data-design-text-token="body-sm">較上週 +18% · 平均每日 9.7 分鐘</p>
+      </article>
+      <div class="grid grid-cols-2 gap-gutter-md">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">已掌握單字</span>
+          <span class="font-display text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">148 個</span>
+        </article>
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">測驗正確率</span>
+          <span class="font-display text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">88%</span>
+        </article>
+      </div>
+    </main>
+
+    <!-- Bottom 4-Tab Navigation Bar (Shell Parity) -->
+    <nav aria-label="主導覽" data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" class="fixed bottom-0 left-0 right-0 z-20 bg-light-surface-container-lowest border-t border-light-outline-variant max-w-md mx-auto px-gutter-lg py-gutter-sm">
+      <div role="tablist" aria-label="主導覽分頁" class="grid grid-cols-4 gap-gutter-xs">
+        <button role="tab" id="tab-home" aria-selected="false" tabindex="-1" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">home</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">首頁</span>
+        </button>
+        <button role="tab" id="tab-lessons" aria-selected="false" tabindex="-1" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">menu_book</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">課程</span>
+        </button>
+        <button role="tab" id="tab-quiz" aria-selected="true" tabindex="0" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-light-primary">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">quiz</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">測驗</span>
+        </button>
+        <button role="tab" id="tab-progress" aria-selected="false" tabindex="-1" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">monitoring</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">進度</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      var modeSentence = document.getElementById('mode-sentence-quiz');
+      if (modeSentence) modeSentence.addEventListener('click', function () { window.location.href = 'QuizPractice.html'; });
+
+      var modeVocab = document.getElementById('mode-vocab-quiz');
+      if (modeVocab) modeVocab.addEventListener('click', function () { window.location.href = 'VocabQuiz.html'; });
+
+      var modeReview = document.getElementById('mode-review-quiz');
+      if (modeReview) modeReview.addEventListener('click', function () { window.location.href = 'VocabQuiz.html'; });
+
+      var extraQuizLinks = {
+        'mode-hangul-quiz': '../home/LearningHome.html#quiz-hangul',
+        'mode-random700-quiz': '../home/LearningHome.html#quiz-random700',
+        'mode-reverse-quiz': '../home/LearningHome.html#quiz-reverse',
+        'mode-travel-quiz': '../home/LearningHome.html#quiz-travel'
+      };
+      Object.keys(extraQuizLinks).forEach(function (id) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        var target = extraQuizLinks[id];
+        el.addEventListener('click', function () { window.location.href = target; });
+        el.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); window.location.href = target; }
+        });
+      });
+
+      var tabConfig = {
+        'tab-home': { panelId: 'panel-home', title: '早安，珮嘉' },
+        'tab-lessons': { panelId: 'panel-lessons', title: '全部課程' },
+        'tab-quiz': { panelId: 'panel-main', title: '測驗中心' },
+        'tab-progress': { panelId: 'panel-progress', title: '學習進度' }
+      };
+      var headerTitle = document.getElementById('shell-header-title');
+      var tabIds = Object.keys(tabConfig);
+
+      function switchTab(activeId) {
+        tabIds.forEach(function (id) {
+          var btn = document.getElementById(id);
+          var panel = document.getElementById(tabConfig[id].panelId);
+          var isActive = id === activeId;
+          if (panel) {
+            if (isActive) panel.classList.remove('hidden');
+            else panel.classList.add('hidden');
+          }
+          if (btn) {
+            btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+            btn.setAttribute('tabindex', isActive ? '0' : '-1');
+            btn.className = isActive
+              ? 'flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-light-primary'
+              : 'flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change';
+            var icon = btn.querySelector('.material-symbols-outlined');
+            if (icon) icon.style.fontVariationSettings = isActive ? "'FILL' 1" : "'FILL' 0";
+          }
+        });
+        if (headerTitle && tabConfig[activeId]) headerTitle.textContent = tabConfig[activeId].title;
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+
+      tabIds.forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) el.addEventListener('click', function () { switchTab(id); });
+      });
+    })();
+  </script>
+
+
+</body></html>
