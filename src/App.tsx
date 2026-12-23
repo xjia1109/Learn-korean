@@ -8,6 +8,7 @@ import { ListeningQuiz } from './components/ListeningQuiz';
 import { NavigationShell } from './components/NavigationShell';
 import { QuizHub } from './components/QuizHub';
 import { QuizResult } from './components/QuizResult';
+import { SpeechStatusToast } from './components/SpeechStatusToast';
 import { UnitDetail } from './components/UnitDetail';
 import { VocabLibrary } from './components/VocabLibrary';
 import { VocabQuiz } from './components/VocabQuiz';
@@ -21,6 +22,7 @@ import {
 } from './data/quizzes';
 import { useMalbitState } from './hooks/useMalbitState';
 import { MainTab, QuizRecord, SubView, UnitKey } from './types/malbit';
+import { dismissSpeechIssue, initSpeechSynthesis } from './utils/speech';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<MainTab>('home');
@@ -39,6 +41,11 @@ export default function App() {
   } = useMalbitState();
 
   useEffect(() => {
+    return initSpeechSynthesis();
+  }, []);
+
+  useEffect(() => {
+    dismissSpeechIssue();
     try {
       window.scrollTo(0, 0);
     } catch {
@@ -200,17 +207,17 @@ export default function App() {
     }
   };
 
+  let content: React.ReactNode;
+
   if (subView.type === 'hangul') {
-    return (
+    content = (
       <HangulChart
         onBack={() => navigateToTab(subView.returnTab)}
         onGoHome={() => navigateToTab('home')}
       />
     );
-  }
-
-  if (subView.type === 'unitDetail') {
-    return (
+  } else if (subView.type === 'unitDetail') {
+    content = (
       <UnitDetail
         unitKey={subView.unitKey}
         studiedCards={learningStats.unitStudied[subView.unitKey] ?? {}}
@@ -221,10 +228,8 @@ export default function App() {
         onStartUnitQuiz={() => startVocabMatchQuiz(subView.returnTab)}
       />
     );
-  }
-
-  if (subView.type === 'study') {
-    return (
+  } else if (subView.type === 'study') {
+    content = (
       <FlashcardStudy
         unitKey={subView.unitKey}
         bookmarkedCards={bookmarkedCards}
@@ -235,10 +240,8 @@ export default function App() {
         onStartQuiz={() => startVocabMatchQuiz(subView.returnTab)}
       />
     );
-  }
-
-  if (subView.type === 'listeningQuiz') {
-    return (
+  } else if (subView.type === 'listeningQuiz') {
+    content = (
       <ListeningQuiz
         title={subView.title}
         questions={subView.questions}
@@ -248,10 +251,8 @@ export default function App() {
         onComplete={(record) => handleQuizComplete(record, subView.returnTab)}
       />
     );
-  }
-
-  if (subView.type === 'vocabQuiz') {
-    return (
+  } else if (subView.type === 'vocabQuiz') {
+    content = (
       <VocabQuiz
         title={subView.title}
         questions={subView.questions}
@@ -261,12 +262,10 @@ export default function App() {
         onComplete={(record) => handleQuizComplete(record, subView.returnTab)}
       />
     );
-  }
-
-  if (subView.type === 'quizResult') {
+  } else if (subView.type === 'quizResult') {
     const returnLabel =
       subView.returnTab === 'quiz' ? '返回測驗' : '返回主頁';
-    return (
+    content = (
       <QuizResult
         record={lastQuizRecord}
         returnLabel={returnLabel}
@@ -275,10 +274,8 @@ export default function App() {
         onGoHome={() => navigateToTab('home')}
       />
     );
-  }
-
-  if (subView.type === 'vocabLibrary') {
-    return (
+  } else if (subView.type === 'vocabLibrary') {
+    content = (
       <VocabLibrary
         masteredVocab={masteredVocab}
         vlCount={derived.vlCount}
@@ -287,72 +284,79 @@ export default function App() {
         onGoHome={() => navigateToTab('home')}
       />
     );
+  } else {
+    content = (
+      <NavigationShell activeTab={activeTab} onSelectTab={navigateToTab}>
+        {activeTab === 'home' && (
+          <LearningHome
+            todayMins={derived.todayMins}
+            todayPct={derived.todayPct}
+            todayGoalReached={derived.todayGoalReached}
+            masteredTotal={derived.masteredTotal}
+            unit02Pct={derived.getUnitProgress('unit02').pct}
+            onNavigateTab={navigateToTab}
+            onStartStudy={(uk) => openStudy(uk, 'home')}
+            onOpenHangulChart={() => openHangulChart('home')}
+            onStartDailyListeningQuiz={() => startDailyListeningQuiz('home')}
+            onStartVocabMatchQuiz={() => startVocabMatchQuiz('home')}
+          />
+        )}
+
+        {activeTab === 'lessons' && (
+          <CourseList
+            getUnitProgress={derived.getUnitProgress}
+            onOpenHangulChart={() => openHangulChart('lessons')}
+            onOpenUnitDetail={(uk) => openUnitDetail(uk, 'lessons')}
+            onStartStudy={(uk) => openStudy(uk, 'lessons')}
+            onOpenVocabLibrary={() => openVocabLibrary('lessons')}
+          />
+        )}
+
+        {activeTab === 'quiz' && (
+          <QuizHub
+            accPct={derived.accPct}
+            quizCount={derived.quizCount}
+            reviewCount={derived.reviewCount}
+            todayGoalReached={derived.todayGoalReached}
+            onOpenLastResult={() =>
+              pushNavState(activeTab, { type: 'quizResult', returnTab: 'quiz' })
+            }
+            onStartDailyListeningQuiz={() => startDailyListeningQuiz('quiz')}
+            onStartVocabMatchQuiz={() => startVocabMatchQuiz('quiz')}
+            onStartReviewStudy={(uk) => openStudy(uk, 'quiz')}
+            onStartHangulListeningQuiz={() => startHangulListeningQuiz('quiz')}
+            onStartRandom700Quiz={() => startRandom700Quiz('quiz')}
+            onStartReverseZhToKrQuiz={() => startReverseZhToKrQuiz('quiz')}
+            onStartTravelScenarioQuiz={() => startTravelScenarioQuiz('quiz')}
+          />
+        )}
+
+        {activeTab === 'progress' && (
+          <LearningProgress
+            totalMins={derived.totalMins}
+            avgDaily={derived.avgDaily}
+            deltaPct={derived.deltaPct}
+            sundayBarHeightPx={derived.sundayBarHeightPx}
+            todayGoalReached={derived.todayGoalReached}
+            masteredTotal={derived.masteredTotal}
+            weeklyAdded={derived.weeklyAdded}
+            accPct={derived.accPct}
+            quizCount={derived.quizCount}
+            reviewCount={derived.reviewCount}
+            getUnitProgress={derived.getUnitProgress}
+            onOpenHangulChart={() => openHangulChart('progress')}
+            onOpenUnitDetail={(uk) => openUnitDetail(uk, 'progress')}
+            onStartStudy={(uk) => openStudy(uk, 'progress')}
+          />
+        )}
+      </NavigationShell>
+    );
   }
 
   return (
-    <NavigationShell activeTab={activeTab} onSelectTab={navigateToTab}>
-      {activeTab === 'home' && (
-        <LearningHome
-          todayMins={derived.todayMins}
-          todayPct={derived.todayPct}
-          todayGoalReached={derived.todayGoalReached}
-          masteredTotal={derived.masteredTotal}
-          unit02Pct={derived.getUnitProgress('unit02').pct}
-          onNavigateTab={navigateToTab}
-          onStartStudy={(uk) => openStudy(uk, 'home')}
-          onOpenHangulChart={() => openHangulChart('home')}
-          onStartDailyListeningQuiz={() => startDailyListeningQuiz('home')}
-          onStartVocabMatchQuiz={() => startVocabMatchQuiz('home')}
-        />
-      )}
-
-      {activeTab === 'lessons' && (
-        <CourseList
-          getUnitProgress={derived.getUnitProgress}
-          onOpenHangulChart={() => openHangulChart('lessons')}
-          onOpenUnitDetail={(uk) => openUnitDetail(uk, 'lessons')}
-          onStartStudy={(uk) => openStudy(uk, 'lessons')}
-          onOpenVocabLibrary={() => openVocabLibrary('lessons')}
-        />
-      )}
-
-      {activeTab === 'quiz' && (
-        <QuizHub
-          accPct={derived.accPct}
-          quizCount={derived.quizCount}
-          reviewCount={derived.reviewCount}
-          todayGoalReached={derived.todayGoalReached}
-          onOpenLastResult={() =>
-            pushNavState(activeTab, { type: 'quizResult', returnTab: 'quiz' })
-          }
-          onStartDailyListeningQuiz={() => startDailyListeningQuiz('quiz')}
-          onStartVocabMatchQuiz={() => startVocabMatchQuiz('quiz')}
-          onStartReviewStudy={(uk) => openStudy(uk, 'quiz')}
-          onStartHangulListeningQuiz={() => startHangulListeningQuiz('quiz')}
-          onStartRandom700Quiz={() => startRandom700Quiz('quiz')}
-          onStartReverseZhToKrQuiz={() => startReverseZhToKrQuiz('quiz')}
-          onStartTravelScenarioQuiz={() => startTravelScenarioQuiz('quiz')}
-        />
-      )}
-
-      {activeTab === 'progress' && (
-        <LearningProgress
-          totalMins={derived.totalMins}
-          avgDaily={derived.avgDaily}
-          deltaPct={derived.deltaPct}
-          sundayBarHeightPx={derived.sundayBarHeightPx}
-          todayGoalReached={derived.todayGoalReached}
-          masteredTotal={derived.masteredTotal}
-          weeklyAdded={derived.weeklyAdded}
-          accPct={derived.accPct}
-          quizCount={derived.quizCount}
-          reviewCount={derived.reviewCount}
-          getUnitProgress={derived.getUnitProgress}
-          onOpenHangulChart={() => openHangulChart('progress')}
-          onOpenUnitDetail={(uk) => openUnitDetail(uk, 'progress')}
-          onStartStudy={(uk) => openStudy(uk, 'progress')}
-        />
-      )}
-    </NavigationShell>
+    <>
+      {content}
+      <SpeechStatusToast hasBottomNav={subView.type === 'tab'} />
+    </>
   );
 }
