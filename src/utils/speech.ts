@@ -181,6 +181,86 @@ function buildIssue(reason: SpeechErrorReason, text: string): SpeechIssue {
 
 type AudioSessionLike = { type?: string };
 
+let silentAudioEl: HTMLAudioElement | null = null;
+let silentAudioUrl: string | null = null;
+
+function createSilentWavUrl(): string | null {
+  try {
+    const sampleRate = 8000;
+    const sampleCount = 2000; // 0.25s silence
+    const buffer = new ArrayBuffer(44 + sampleCount);
+    const view = new DataView(buffer);
+    const writeStr = (offset: number, s: string) => {
+      for (let i = 0; i < s.length; i++) {
+        view.setUint8(offset + i, s.charCodeAt(i));
+      }
+    };
+    writeStr(0, 'RIFF');
+    view.setUint32(4, 36 + sampleCount, true);
+    writeStr(8, 'WAVE');
+    writeStr(12, 'fmt ');
+    view.setUint32(16, 16, true); // PCM chunk size
+    view.setUint16(20, 1, true); // PCM format
+    view.setUint16(22, 1, true); // mono
+    view.setUint32(24, sampleRate, true);
+    view.setUint32(28, sampleRate, true); // byte rate
+    view.setUint16(32, 1, true); // block align
+    view.setUint16(34, 8, true); // bits per sample
+    writeStr(36, 'data');
+    view.setUint32(40, sampleCount, true);
+    new Uint8Array(buffer, 44).fill(128); // 8-bit PCM silence
+    return URL.createObjectURL(new Blob([buffer], { type: 'audio/wav' }));
+  } catch {
+    return null;
+  }
+}
+
+function getSilentAudioElement(): HTMLAudioElement | null {
+  if (typeof window === 'undefined' || typeof Audio === 'undefined') return null;
+  if (silentAudioEl) return silentAudioEl;
+  const url = createSilentWavUrl();
+  if (!url) return null;
+  silentAudioUrl = url;
+  const audio = new Audio(url);
+  audio.loop = true;
+  audio.preload = 'auto';
+  audio.muted = false;
+  audio.volume = 1;
+  audio.setAttribute('playsinline', '');
+  audio.setAttribute('webkit-playsinline', '');
+  audio.setAttribute('x-webkit-airplay', 'deny');
+  silentAudioEl = audio;
+  return audio;
+}
+
+function startIosSilentUnlock(): void {
+  if (!detectEnvironment().isIOS) return;
+  try {
+    const audio = getSilentAudioElement();
+    if (!audio) return;
+    if (audio.paused) {
+      const p = audio.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(() => {
+          // Ignore play rejection if blocked
+        });
+      }
+    }
+  } catch {
+    // Ignore unsupported audio errors
+  }
+}
+
+function stopIosSilentUnlock(): void {
+  if (!silentAudioEl) return;
+  try {
+    silentAudioEl.pause();
+    silentAudioEl.currentTime = 0;
+  } catch {
+    // Ignore pause/reset errors
+  }
+}
+
 function ensurePlaybackAudioSession(): void {
   if (typeof navigator === 'undefined') return;
   try {
@@ -218,6 +298,16 @@ export function initSpeechSynthesis(): () => void {
 
   return () => {
     clearTimers();
+    stopIosSilentUnlock();
+    if (silentAudioUrl) {
+      try {
+        URL.revokeObjectURL(silentAudioUrl);
+      } catch {
+        // Ignore revoke errors
+      }
+      silentAudioUrl = null;
+      silentAudioEl = null;
+    }
     if (typeof synth.removeEventListener === 'function') {
       synth.removeEventListener('voiceschanged', handleVoicesChanged);
     }
@@ -280,6 +370,8 @@ export function speakKorean(text: string, rate = 0.9): void {
     return;
   }
 
+  startIosSilentUnlock();
+
   clearTimers();
   notifyIssue(null);
 
@@ -307,6 +399,7 @@ export function speakKorean(text: string, rate = 0.9): void {
 
       startTimer = setTimeout(() => {
         if (myRequestId !== requestCounter || started) return;
+        stopIosSilentUnlock();
         notifyIssue(
           buildIssue(
             missingKoreanVoice ? 'no-korean-voice' : 'timeout',
@@ -328,6 +421,7 @@ export function speakKorean(text: string, rate = 0.9): void {
       utter.onend = () => {
         if (myRequestId !== requestCounter) return;
         clearTimers();
+        stopIosSilentUnlock();
         activeUtterance = null;
       };
 
@@ -338,6 +432,7 @@ export function speakKorean(text: string, rate = 0.9): void {
         const err = (event?.error || '').toLowerCase();
         // Rapid taps intentionally cancel previous audio — not a real error.
         if (err === 'canceled' || err === 'interrupted') return;
+        stopIosSilentUnlock();
         if (err === 'not-allowed') {
           notifyIssue(buildIssue('blocked', cleanText));
         } else if (
@@ -359,6 +454,7 @@ export function speakKorean(text: string, rate = 0.9): void {
     } catch {
       if (myRequestId !== requestCounter) return;
       clearTimers();
+      stopIosSilentUnlock();
       activeUtterance = null;
       notifyIssue(buildIssue('failed', cleanText));
     }
