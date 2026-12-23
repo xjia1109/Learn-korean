@@ -179,7 +179,24 @@ function buildIssue(reason: SpeechErrorReason, text: string): SpeechIssue {
   };
 }
 
+type AudioSessionLike = { type?: string };
+
+function ensurePlaybackAudioSession(): void {
+  if (typeof navigator === 'undefined') return;
+  try {
+    const audioSession = (
+      navigator as Navigator & { audioSession?: AudioSessionLike }
+    ).audioSession;
+    if (audioSession && audioSession.type !== 'playback') {
+      audioSession.type = 'playback';
+    }
+  } catch {
+    // Ignore unsupported or restricted audioSession implementations
+  }
+}
+
 export function initSpeechSynthesis(): () => void {
+  ensurePlaybackAudioSession();
   const synth = getSpeechSynthesisSafe();
   if (!synth || initialized) {
     return () => {};
@@ -255,6 +272,7 @@ export function speakKorean(text: string, rate = 0.9): void {
   const cleanText = text.trim();
   if (!cleanText || typeof window === 'undefined') return;
 
+  ensurePlaybackAudioSession();
   initSpeechSynthesis();
   const synth = getSpeechSynthesisSafe();
   if (!synth) {
