@@ -97,10 +97,10 @@ export const NavigationShell: React.FC<NavigationShellProps> = ({
       </aside>
 
       {/* Main Column */}
-      <div className="flex-1 min-h-screen max-w-md w-full mx-auto bg-light-surface flex flex-col justify-between pb-24 lg:max-w-3xl lg:pb-gutter-2xl">
+      <div className="flex-1 min-h-screen max-w-md w-full mx-auto bg-light-surface flex flex-col justify-between pb-[calc(6rem+env(safe-area-inset-bottom))] overflow-x-clip lg:max-w-3xl lg:pb-gutter-2xl">
         {/* Top Header */}
         <header className="px-page-margin pt-gutter-xl pb-gutter-lg flex items-center justify-between gap-gutter-md lg:px-gutter-xl">
-          <div className="flex flex-col gap-gutter-xs">
+          <div className="flex flex-col gap-gutter-xs min-w-0">
             <div className="flex items-center gap-gutter-sm lg:hidden">
               <span className="font-display text-label-sm text-light-primary tracking-wide uppercase">
                 MalBit
@@ -117,7 +117,7 @@ export const NavigationShell: React.FC<NavigationShellProps> = ({
           <span
             role="status"
             aria-label="連續學習 7 天"
-            className="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-secondary"
+            className="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-secondary shrink-0 whitespace-nowrap"
           >
             <MaterialIcon
               name="local_fire_department"
@@ -135,7 +135,7 @@ export const NavigationShell: React.FC<NavigationShellProps> = ({
       {/* Mobile Bottom 4-Tab Navigation Bar */}
       <nav
         aria-label="主導覽"
-        className="fixed bottom-0 left-0 right-0 z-20 bg-light-surface-container-lowest border-t border-light-outline-variant max-w-md mx-auto px-gutter-lg py-gutter-sm lg:hidden"
+        className="fixed bottom-0 left-0 right-0 z-20 bg-light-surface-container-lowest border-t border-light-outline-variant max-w-md mx-auto px-gutter-lg pt-gutter-sm pb-[calc(0.5rem+env(safe-area-inset-bottom))] lg:hidden"
       >
         <div role="tablist" aria-label="主導覽分頁" className="grid grid-cols-4 gap-gutter-xs">
           {TAB_ITEMS.map((item) => {
@@ -148,7 +148,7 @@ export const NavigationShell: React.FC<NavigationShellProps> = ({
                 aria-selected={isActive}
                 tabIndex={isActive ? 0 : -1}
                 onClick={() => onSelectTab(item.key)}
-                className={`flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs transition-colors duration-state-change ease-state-change ${
+                className={`flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary ${
                   isActive
                     ? 'text-light-primary'
                     : 'text-light-on-surface-variant hover:text-light-on-surface'

@@ -74,7 +74,7 @@ export const VocabLibrary: React.FC<VocabLibraryProps> = ({
             onChange={(e) => handleSearchChange(e.target.value)}
             placeholder="搜尋韓文、拼音或中文意思..."
             aria-label="搜尋韓文單詞"
-            className="w-full pl-10 pr-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md placeholder:text-light-on-surface-variant focus:outline-none focus:ring-2 focus:ring-light-primary"
+            className="w-full pl-10 pr-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-[16px] sm:text-body-md placeholder:text-light-on-surface-variant focus:outline-none focus:ring-2 focus:ring-light-primary"
           />
         </div>
 

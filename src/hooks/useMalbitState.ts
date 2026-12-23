@@ -32,6 +32,10 @@ export function getDefaultLearningStats(): LearningStats {
   };
 }
 
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
 function safeReadJson<T>(key: string, fallback: T): T {
   try {
     if (typeof window === 'undefined' || !window.localStorage) return fallback;
@@ -41,6 +45,18 @@ function safeReadJson<T>(key: string, fallback: T): T {
   } catch {
     return fallback;
   }
+}
+
+function safeReadBooleanMap(key: string): Record<string, boolean> {
+  const loaded = safeReadJson<unknown>(key, {});
+  if (!isPlainObject(loaded)) return {};
+  const result: Record<string, boolean> = {};
+  Object.keys(loaded).forEach((k) => {
+    if (loaded[k] === true) {
+      result[k] = true;
+    }
+  });
+  return result;
 }
 
 function safeWriteJson<T>(key: string, value: T): void {
@@ -55,31 +71,82 @@ function safeWriteJson<T>(key: string, value: T): void {
 
 export function useMalbitState() {
   const [learningStats, setLearningStats] = useState<LearningStats>(() => {
-    const loaded = safeReadJson<LearningStats>(
-      LEARNING_STATS_STORAGE_KEY,
-      getDefaultLearningStats(),
-    );
+    const defaults = getDefaultLearningStats();
+    const loaded = safeReadJson<unknown>(LEARNING_STATS_STORAGE_KEY, null);
+    if (!isPlainObject(loaded)) return defaults;
+
+    const unitStudiedRaw = isPlainObject(loaded.unitStudied)
+      ? loaded.unitStudied
+      : {};
+    const unitStudied: LearningStats['unitStudied'] = {};
+    Object.keys(unitStudiedRaw).forEach((uk) => {
+      const unitMap = unitStudiedRaw[uk];
+      if (isPlainObject(unitMap)) {
+        const cleanMap: Record<string, boolean> = {};
+        Object.keys(unitMap).forEach((cardKey) => {
+          if (unitMap[cardKey] === true) {
+            cleanMap[cardKey] = true;
+          }
+        });
+        unitStudied[uk as UnitKey] = cleanMap;
+      }
+    });
+
+    const num = (val: unknown, fb: number) =>
+      typeof val === 'number' && Number.isFinite(val) ? val : fb;
+
     return {
-      ...getDefaultLearningStats(),
-      ...loaded,
-      unitStudied: loaded?.unitStudied ?? {},
+      quizCount: num(loaded.quizCount, defaults.quizCount),
+      totalQuestions: num(loaded.totalQuestions, defaults.totalQuestions),
+      totalCorrect: num(loaded.totalCorrect, defaults.totalCorrect),
+      extraSeconds: num(loaded.extraSeconds, defaults.extraSeconds),
+      extraMastered: num(loaded.extraMastered, defaults.extraMastered),
+      extraMissed: num(loaded.extraMissed, defaults.extraMissed),
+      unitStudied,
     };
   });
 
   const [lastQuizRecord, setLastQuizRecord] = useState<QuizRecord>(() => {
-    const loaded = safeReadJson<QuizRecord | null>(LAST_QUIZ_STORAGE_KEY, null);
-    if (loaded && typeof loaded.pct === 'number' && typeof loaded.total === 'number') {
-      return loaded;
+    const loaded = safeReadJson<unknown>(LAST_QUIZ_STORAGE_KEY, null);
+    if (
+      isPlainObject(loaded) &&
+      typeof loaded.pct === 'number' &&
+      Number.isFinite(loaded.pct) &&
+      typeof loaded.total === 'number' &&
+      Number.isFinite(loaded.total) &&
+      typeof loaded.score === 'number' &&
+      Number.isFinite(loaded.score) &&
+      Array.isArray(loaded.missed)
+    ) {
+      return {
+        kind: loaded.kind === 'listening' ? 'listening' : 'vocab',
+        title: typeof loaded.title === 'string' ? loaded.title : '上次測驗紀錄',
+        score: loaded.score,
+        total: loaded.total,
+        pct: loaded.pct,
+        durationText:
+          typeof loaded.durationText === 'string' ? loaded.durationText : '—',
+        missed: loaded.missed.filter(
+          (item): item is QuizRecord['missed'][number] =>
+            isPlainObject(item) &&
+            typeof item.ko === 'string' &&
+            typeof item.desc === 'string',
+        ).map((item) => ({
+          ko: item.ko,
+          rom: typeof item.rom === 'string' ? item.rom : '',
+          desc: item.desc,
+        })),
+      };
     }
     return getDefaultLastQuizRecord();
   });
 
   const [masteredVocab, setMasteredVocab] = useState<Record<string, boolean>>(() =>
-    safeReadJson<Record<string, boolean>>(MASTERED_VOCAB_STORAGE_KEY, {}),
+    safeReadBooleanMap(MASTERED_VOCAB_STORAGE_KEY),
   );
 
   const [bookmarkedCards, setBookmarkedCards] = useState<Record<string, boolean>>(() =>
-    safeReadJson<Record<string, boolean>>(BOOKMARKED_CARDS_STORAGE_KEY, {}),
+    safeReadBooleanMap(BOOKMARKED_CARDS_STORAGE_KEY),
   );
 
   useEffect(() => {
@@ -125,12 +192,12 @@ export function useMalbitState() {
 
     setLearningStats((prev) => ({
       ...prev,
-      quizCount: (prev.quizCount || 12) + 1,
-      totalQuestions: (prev.totalQuestions || 120) + (record.total || 0),
-      totalCorrect: (prev.totalCorrect || 106) + (record.score || 0),
-      extraSeconds: (prev.extraSeconds || 0) + (record.elapsedSec || 0),
-      extraMastered: (prev.extraMastered || 0) + (record.score || 0),
-      extraMissed: (prev.extraMissed || 0) + record.missed.length,
+      quizCount: (prev.quizCount ?? 12) + 1,
+      totalQuestions: (prev.totalQuestions ?? 120) + (record.total ?? 0),
+      totalCorrect: (prev.totalCorrect ?? 106) + (record.score ?? 0),
+      extraSeconds: (prev.extraSeconds ?? 0) + (record.elapsedSec ?? 0),
+      extraMastered: (prev.extraMastered ?? 0) + (record.score ?? 0),
+      extraMissed: (prev.extraMissed ?? 0) + record.missed.length,
     }));
   }, []);
 

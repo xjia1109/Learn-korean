@@ -146,20 +146,20 @@ export const QuizResult: React.FC<QuizResultProps> = ({
       </main>
 
       {/* Bottom Action Bar */}
-      <footer className="px-page-margin pb-gutter-xl pt-gutter-md grid grid-cols-2 gap-gutter-md">
+      <footer className="px-page-margin pb-[calc(1.5rem+env(safe-area-inset-bottom))] pt-gutter-md grid grid-cols-2 gap-gutter-md">
         <button
           type="button"
           onClick={onRetry}
-          className="inline-flex items-center justify-center gap-gutter-sm bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant px-gutter-lg py-gutter-md rounded-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary active:scale-[0.98]"
+          className="inline-flex items-center justify-center gap-gutter-sm whitespace-nowrap bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant px-gutter-md sm:px-gutter-lg py-gutter-md rounded-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary active:scale-[0.98]"
         >
-          <MaterialIcon name="replay" className="text-title-md" />
+          <MaterialIcon name="replay" className="text-title-md shrink-0" />
           <span className="font-label text-label-lg">再測驗一次</span>
         </button>
 
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex items-center justify-center gap-gutter-sm bg-light-primary text-light-on-primary px-gutter-lg py-gutter-md rounded-md transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary active:scale-[0.98]"
+          className="inline-flex items-center justify-center gap-gutter-sm whitespace-nowrap bg-light-primary text-light-on-primary px-gutter-md sm:px-gutter-lg py-gutter-md rounded-md transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary active:scale-[0.98]"
         >
           <span className="font-label text-label-lg">{returnLabel}</span>
         </button>

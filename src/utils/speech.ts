@@ -6,6 +6,13 @@ export function speakKorean(text: string, rate = 0.9): void {
     const utter = new SpeechSynthesisUtterance(text);
     utter.lang = 'ko-KR';
     utter.rate = rate;
+    const voices = window.speechSynthesis.getVoices?.() ?? [];
+    const koVoice =
+      voices.find((v) => v.lang.toLowerCase() === 'ko-kr') ??
+      voices.find((v) => v.lang.toLowerCase().startsWith('ko'));
+    if (koVoice) {
+      utter.voice = koVoice;
+    }
     window.speechSynthesis.speak(utter);
   } catch {
     // Ignore speech synthesis errors in unsupported environments

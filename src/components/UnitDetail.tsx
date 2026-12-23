@@ -95,18 +95,18 @@ export const UnitDetail: React.FC<UnitDetailProps> = ({
             <button
               type="button"
               onClick={() => onStartFlashcards(unit.key)}
-              className="inline-flex items-center justify-center gap-gutter-xs bg-light-primary text-light-on-primary px-gutter-md py-gutter-md rounded-md font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary active:scale-[0.98]"
+              className="inline-flex items-center justify-center gap-gutter-xs whitespace-nowrap bg-light-primary text-light-on-primary px-gutter-sm sm:px-gutter-md py-gutter-md rounded-md font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary active:scale-[0.98]"
             >
-              <MaterialIcon name="style" className="text-title-md" />
+              <MaterialIcon name="style" className="text-title-md shrink-0" />
               <span>單字卡練習</span>
             </button>
 
             <button
               type="button"
               onClick={onStartUnitQuiz}
-              className="inline-flex items-center justify-center gap-gutter-xs bg-light-surface-container-low border border-light-outline-variant text-light-on-surface px-gutter-md py-gutter-md rounded-md font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary active:scale-[0.98]"
+              className="inline-flex items-center justify-center gap-gutter-xs whitespace-nowrap bg-light-surface-container-low border border-light-outline-variant text-light-on-surface px-gutter-sm sm:px-gutter-md py-gutter-md rounded-md font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary active:scale-[0.98]"
             >
-              <MaterialIcon name="quiz" className="text-title-md" />
+              <MaterialIcon name="quiz" className="text-title-md shrink-0" />
               <span>單元測驗</span>
             </button>
           </div>

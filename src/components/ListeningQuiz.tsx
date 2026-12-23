@@ -24,7 +24,7 @@ export const ListeningQuiz: React.FC<ListeningQuizProps> = ({
   onComplete,
 }) => {
   const [qIndex, setQIndex] = useState(0);
-  const [selected, setSelected] = useState(0);
+  const [selected, setSelected] = useState<number | null>(null);
   const [checked, setChecked] = useState(false);
   const [score, setScore] = useState(0);
   const [missed, setMissed] = useState<MissedWord[]>([]);
@@ -32,7 +32,7 @@ export const ListeningQuiz: React.FC<ListeningQuizProps> = ({
 
   useEffect(() => {
     setQIndex(0);
-    setSelected(0);
+    setSelected(null);
     setChecked(false);
     setScore(0);
     setMissed([]);
@@ -48,6 +48,7 @@ export const ListeningQuiz: React.FC<ListeningQuizProps> = ({
     if (!current) return;
 
     if (!checked) {
+      if (selected === null) return;
       setChecked(true);
       if (selected === current.correct) {
         setScore((prev) => prev + 1);
@@ -83,7 +84,7 @@ export const ListeningQuiz: React.FC<ListeningQuizProps> = ({
       });
     } else {
       setQIndex((prev) => prev + 1);
-      setSelected(0);
+      setSelected(null);
       setChecked(false);
     }
   };
@@ -212,14 +213,15 @@ export const ListeningQuiz: React.FC<ListeningQuizProps> = ({
         )}
       </main>
 
-      <footer className="px-page-margin pb-gutter-xl pt-gutter-md">
+      <footer className="px-page-margin pb-[calc(1.5rem+env(safe-area-inset-bottom))] pt-gutter-md">
         <button
           type="button"
+          disabled={!checked && selected === null}
           onClick={handlePrimaryAction}
-          className="w-full inline-flex items-center justify-center gap-gutter-sm bg-light-primary text-light-on-primary px-gutter-xl py-gutter-md rounded-md transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary active:scale-[0.98]"
+          className="w-full inline-flex items-center justify-center gap-gutter-sm bg-light-primary text-light-on-primary px-gutter-xl py-gutter-md rounded-md transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-light-primary"
         >
           <span className="font-label text-label-lg">
-            {!checked ? '確認答案' : isLast ? '查看測驗結果' : '下一題'}
+            {!checked ? (selected === null ? '請先選擇一個答案' : '確認答案') : isLast ? '查看測驗結果' : '下一題'}
           </span>
         </button>
       </footer>

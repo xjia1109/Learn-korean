@@ -73,7 +73,7 @@ export const HangulChart: React.FC<HangulChartProps> = ({ onBack, onGoHome }) =>
           <div
             role="tablist"
             aria-label="字母分類"
-            className="inline-flex self-start p-gutter-xs bg-light-surface-container rounded-md border border-light-outline-variant gap-gutter-xs"
+            className="inline-flex self-start max-w-full overflow-x-auto p-gutter-xs bg-light-surface-container rounded-md border border-light-outline-variant gap-gutter-xs"
           >
             <button
               type="button"
@@ -81,7 +81,7 @@ export const HangulChart: React.FC<HangulChartProps> = ({ onBack, onGoHome }) =>
               aria-selected={activeTab === 'consonants'}
               tabIndex={activeTab === 'consonants' ? 0 : -1}
               onClick={() => setActiveTab('consonants')}
-              className={`px-gutter-lg py-gutter-sm rounded transition-colors duration-state-change ease-state-change ${
+              className={`shrink-0 whitespace-nowrap px-gutter-md sm:px-gutter-lg py-gutter-sm rounded transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary ${
                 activeTab === 'consonants'
                   ? 'bg-light-surface-container-lowest text-light-primary border border-light-outline-variant'
                   : 'text-light-on-surface-variant hover:text-light-on-surface'
@@ -98,7 +98,7 @@ export const HangulChart: React.FC<HangulChartProps> = ({ onBack, onGoHome }) =>
               aria-selected={activeTab === 'vowels'}
               tabIndex={activeTab === 'vowels' ? 0 : -1}
               onClick={() => setActiveTab('vowels')}
-              className={`px-gutter-lg py-gutter-sm rounded transition-colors duration-state-change ease-state-change ${
+              className={`shrink-0 whitespace-nowrap px-gutter-md sm:px-gutter-lg py-gutter-sm rounded transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary ${
                 activeTab === 'vowels'
                   ? 'bg-light-surface-container-lowest text-light-primary border border-light-outline-variant'
                   : 'text-light-on-surface-variant hover:text-light-on-surface'

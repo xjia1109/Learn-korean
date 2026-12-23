@@ -109,18 +109,18 @@ export const FlashcardStudy: React.FC<FlashcardStudyProps> = ({
               <button
                 type="button"
                 onClick={handleRestart}
-                className="inline-flex items-center justify-center gap-gutter-sm bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant px-gutter-lg py-gutter-md rounded-md font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low"
+                className="inline-flex items-center justify-center gap-gutter-xs sm:gap-gutter-sm whitespace-nowrap bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant px-gutter-sm sm:px-gutter-lg py-gutter-md rounded-md font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low"
               >
-                <MaterialIcon name="replay" className="text-title-md" />
+                <MaterialIcon name="replay" className="text-title-md shrink-0" />
                 <span>再複習一輪</span>
               </button>
 
               <button
                 type="button"
                 onClick={onStartQuiz}
-                className="inline-flex items-center justify-center gap-gutter-sm bg-light-primary text-light-on-primary px-gutter-lg py-gutter-md rounded-md font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container"
+                className="inline-flex items-center justify-center gap-gutter-xs sm:gap-gutter-sm whitespace-nowrap bg-light-primary text-light-on-primary px-gutter-sm sm:px-gutter-lg py-gutter-md rounded-md font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container"
               >
-                <MaterialIcon name="quiz" className="text-title-md" />
+                <MaterialIcon name="quiz" className="text-title-md shrink-0" />
                 <span>隨堂小測驗</span>
               </button>
             </div>
@@ -138,7 +138,7 @@ export const FlashcardStudy: React.FC<FlashcardStudyProps> = ({
         <>
           <main className="px-page-margin py-gutter-lg flex-1 flex flex-col justify-center gap-gutter-lg">
             {currentCard && (
-              <article className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-xl flex flex-col justify-between gap-gutter-xl min-h-[420px]">
+              <article className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-xl flex flex-col justify-between gap-gutter-xl min-h-[340px] sm:min-h-[420px]">
                 {/* Card Top Row */}
                 <header className="flex items-center justify-between gap-gutter-sm">
                   <span
@@ -248,7 +248,7 @@ export const FlashcardStudy: React.FC<FlashcardStudyProps> = ({
           </main>
 
           {/* Bottom Spaced-Repetition Action Bar */}
-          <footer className="px-page-margin pb-gutter-xl pt-gutter-md grid grid-cols-2 gap-gutter-md">
+          <footer className="px-page-margin pb-[calc(1.5rem+env(safe-area-inset-bottom))] pt-gutter-md grid grid-cols-2 gap-gutter-md">
             <button
               type="button"
               onClick={handleAgain}

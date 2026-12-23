@@ -39,32 +39,87 @@ export default function App() {
   } = useMalbitState();
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    try {
+      window.scrollTo(0, 0);
+    } catch {
+      // Ignore scroll errors in restricted WebViews
+    }
   }, [activeTab, subView]);
 
+  // Keep browser/mobile Back button in sync with in-app navigation
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.history) return;
+    try {
+      if (!window.history.state?.malbit) {
+        window.history.replaceState(
+          { malbit: true, activeTab: 'home', subView: { type: 'tab' } },
+          '',
+        );
+      }
+    } catch {
+      // Ignore history API restrictions
+    }
+
+    const handlePopState = (event: PopStateEvent) => {
+      const state = event.state as
+        | { malbit?: boolean; activeTab?: MainTab; subView?: SubView }
+        | null;
+      if (state?.malbit && state.activeTab && state.subView) {
+        setActiveTab(state.activeTab);
+        setSubView(state.subView);
+      } else {
+        setActiveTab('home');
+        setSubView({ type: 'tab' });
+      }
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  const pushNavState = (
+    nextTab: MainTab,
+    nextSubView: SubView,
+    replace = false,
+  ) => {
+    setActiveTab(nextTab);
+    setSubView(nextSubView);
+    if (typeof window === 'undefined' || !window.history) return;
+    try {
+      const payload = { malbit: true, activeTab: nextTab, subView: nextSubView };
+      if (replace) {
+        window.history.replaceState(payload, '');
+      } else {
+        window.history.pushState(payload, '');
+      }
+    } catch {
+      // Ignore history API restrictions
+    }
+  };
+
   const navigateToTab = (tab: MainTab) => {
-    setActiveTab(tab);
-    setSubView({ type: 'tab' });
+    if (tab === activeTab && subView.type === 'tab') return;
+    pushNavState(tab, { type: 'tab' });
   };
 
   const openHangulChart = (returnTab: MainTab) => {
-    setSubView({ type: 'hangul', returnTab });
+    pushNavState(activeTab, { type: 'hangul', returnTab });
   };
 
   const openUnitDetail = (unitKey: UnitKey, returnTab: MainTab) => {
-    setSubView({ type: 'unitDetail', unitKey, returnTab });
+    pushNavState(activeTab, { type: 'unitDetail', unitKey, returnTab });
   };
 
   const openStudy = (unitKey: UnitKey, returnTab: MainTab) => {
-    setSubView({ type: 'study', unitKey, returnTab });
+    pushNavState(activeTab, { type: 'study', unitKey, returnTab });
   };
 
   const openVocabLibrary = (returnTab: MainTab) => {
-    setSubView({ type: 'vocabLibrary', returnTab });
+    pushNavState(activeTab, { type: 'vocabLibrary', returnTab });
   };
 
   const startDailyListeningQuiz = (returnTab: MainTab) => {
-    setSubView({
+    pushNavState(activeTab, {
       type: 'listeningQuiz',
       title: '3 分鐘聽力詞彙測驗',
       questions: DEFAULT_LISTENING_QUESTIONS,
@@ -74,7 +129,7 @@ export default function App() {
   };
 
   const startVocabMatchQuiz = (returnTab: MainTab) => {
-    setSubView({
+    pushNavState(activeTab, {
       type: 'vocabQuiz',
       title: '單字詞彙配對測驗',
       questions: DEFAULT_VOCAB_QUIZ_ITEMS,
@@ -84,7 +139,7 @@ export default function App() {
   };
 
   const startHangulListeningQuiz = (returnTab: MainTab) => {
-    setSubView({
+    pushNavState(activeTab, {
       type: 'listeningQuiz',
       title: '韓文 40 音聽音辨字',
       questions: buildHangulQuizQuestions(),
@@ -94,7 +149,7 @@ export default function App() {
   };
 
   const startRandom700Quiz = (returnTab: MainTab) => {
-    setSubView({
+    pushNavState(activeTab, {
       type: 'listeningQuiz',
       title: '700 詞庫隨機抽考',
       questions: buildVocabToZhQuestions(),
@@ -104,7 +159,7 @@ export default function App() {
   };
 
   const startReverseZhToKrQuiz = (returnTab: MainTab) => {
-    setSubView({
+    pushNavState(activeTab, {
       type: 'vocabQuiz',
       title: '中翻韓逆向拼讀測驗',
       questions: buildZhToVocabQuestions(),
@@ -114,7 +169,7 @@ export default function App() {
   };
 
   const startTravelScenarioQuiz = (returnTab: MainTab) => {
-    setSubView({
+    pushNavState(activeTab, {
       type: 'vocabQuiz',
       title: '旅遊實境情境快問快答',
       questions: buildTravelQuizQuestions(),
@@ -125,7 +180,7 @@ export default function App() {
 
   const handleQuizComplete = (record: QuizRecord, returnTab: MainTab) => {
     recordQuizCompletion(record);
-    setSubView({ type: 'quizResult', returnTab });
+    pushNavState(activeTab, { type: 'quizResult', returnTab }, true);
   };
 
   const handleRetryFromResult = (returnTab: MainTab) => {
@@ -268,7 +323,7 @@ export default function App() {
           reviewCount={derived.reviewCount}
           todayGoalReached={derived.todayGoalReached}
           onOpenLastResult={() =>
-            setSubView({ type: 'quizResult', returnTab: 'quiz' })
+            pushNavState(activeTab, { type: 'quizResult', returnTab: 'quiz' })
           }
           onStartDailyListeningQuiz={() => startDailyListeningQuiz('quiz')}
           onStartVocabMatchQuiz={() => startVocabMatchQuiz('quiz')}

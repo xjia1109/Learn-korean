@@ -54,7 +54,7 @@ export const CourseList: React.FC<CourseListProps> = ({
         <div
           role="tablist"
           aria-label="課程分類"
-          className="inline-flex p-gutter-xs bg-light-surface-container rounded-md border border-light-outline-variant gap-gutter-xs"
+          className="inline-flex max-w-full overflow-x-auto p-gutter-xs bg-light-surface-container rounded-md border border-light-outline-variant gap-gutter-xs"
         >
           {FILTERS.map((item) => {
             const isSelected = filter === item.key;
@@ -66,7 +66,7 @@ export const CourseList: React.FC<CourseListProps> = ({
                 aria-selected={isSelected}
                 tabIndex={isSelected ? 0 : -1}
                 onClick={() => setFilter(item.key)}
-                className={`px-gutter-lg py-gutter-sm rounded transition-colors duration-state-change ease-state-change ${
+                className={`shrink-0 whitespace-nowrap px-gutter-md sm:px-gutter-lg py-gutter-sm rounded transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary ${
                   isSelected
                     ? 'bg-light-surface-container-lowest text-light-primary border border-light-outline-variant'
                     : 'text-light-on-surface-variant hover:text-light-on-surface'
